@@ -120,6 +120,12 @@ div[data-testid="stFormSubmitButton"] button:hover {
     box-shadow: 0 10px 25px rgba(44, 91, 214, 0.45);
     color: white;
 }
+/* hide "Press Enter to submit form" hint */
+[data-testid="InputInstructions"] { display: none !important; }
+
+/* full-width submit button */
+[data-testid="stFormSubmitButton"] { width: 100%; }
+[data-testid="stFormSubmitButton"] button { width: 100% !important; }
 
 /* ---------- Result cards ---------- */
 .card {
