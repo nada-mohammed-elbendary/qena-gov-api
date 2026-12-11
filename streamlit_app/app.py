@@ -1,275 +1,190 @@
-import base64
-import html
-from pathlib import Path
-
 import requests
 import streamlit as st
 
-API_URL = "https://qena-gov-api.vercel.app/ask"
-LOGO_PATH = Path(__file__).parent / "logo.png"
+API_BASE = "https://qena-gov-api.vercel.app"
+ASK_URL = f"{API_BASE}/ask"
+HEALTH_URL = f"{API_BASE}/health"
+
+# عدّلي القائمة دي بأسماء الكليات الفعلية عندك
+COLLEGES = ["كل الكليات"]
 
 st.set_page_config(
-    page_title="الهيكل الإداري - جامعة قنا",
+    page_title="الهيكل الإداري لجامعة قنا",
     page_icon="🏛️",
     layout="centered",
 )
 
-
-def get_logo_b64() -> str:
-    try:
-        return base64.b64encode(LOGO_PATH.read_bytes()).decode()
-    except Exception:
-        return ""
-
-
-LOGO_B64 = get_logo_b64()
-
-CSS = """
+# ---------- التصميم (RTL + شكل نظيف زي صفحة Vercel) ----------
+st.markdown(
+    """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
 
-:root {
-    --navy: #1b3a94;
-    --sky: #7ec8e8;
-    --gold: #e8a33d;
-    --bg: #0a1128;
-    --card: rgba(255, 255, 255, 0.05);
-    --border: rgba(126, 200, 232, 0.25);
-    --text: #eaf2ff;
-    --muted: #9fb3d6;
-}
-
-html, body, .stApp, [class*="css"] {
+html, body, [class*="css"], .stApp {
     font-family: 'Cairo', sans-serif !important;
     direction: rtl;
-}
-
-.stApp {
-    background:
-        radial-gradient(circle at 15% 10%, rgba(27, 58, 148, 0.55), transparent 45%),
-        radial-gradient(circle at 85% 90%, rgba(232, 163, 61, 0.18), transparent 45%),
-        var(--bg);
-    color: var(--text);
-}
-
-#MainMenu, footer, header { visibility: hidden; }
-.block-container { padding-top: 2rem; max-width: 760px; }
-
-/* ---------- Header ---------- */
-.hero {
-    text-align: center;
-    animation: fadeInDown 0.9s ease both;
-    margin-bottom: 1.5rem;
-}
-.hero img {
-    width: 150px;
-    filter: drop-shadow(0 8px 24px rgba(126, 200, 232, 0.35));
-    animation: float 4s ease-in-out infinite;
-    border-radius: 16px;
-}
-.hero h1 {
-    margin: 0.8rem 0 0.2rem 0;
-    font-size: 2rem;
-    font-weight: 800;
-    background: linear-gradient(90deg, var(--sky), var(--gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.hero p { color: var(--muted); margin: 0; font-size: 1rem; }
-
-/* ---------- Form ---------- */
-[data-testid="stForm"] {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 1.4rem;
-    backdrop-filter: blur(8px);
-    animation: fadeInUp 0.9s ease 0.2s both;
-}
-.stTextInput label, .stTextInput label p {
-    color: var(--muted) !important;
-    font-weight: 600;
-}
-
-/* dark input wrappers (fixes white box) */
-div[data-baseweb="input"],
-div[data-baseweb="base-input"],
-.stTextInput > div > div {
-    background-color: rgba(255, 255, 255, 0.07) !important;
-    border-radius: 12px !important;
-    border-color: var(--border) !important;
-}
-div[data-baseweb="input"]:focus-within {
-    border-color: var(--sky) !important;
-    box-shadow: 0 0 0 3px rgba(126, 200, 232, 0.25) !important;
-}
-.stTextInput input,
-.stTextInput input:focus,
-.stTextInput input:active {
-    background-color: transparent !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    caret-color: var(--gold) !important;
     text-align: right;
-    font-family: 'Cairo', sans-serif !important;
 }
-.stTextInput input::placeholder {
-    color: rgba(159, 179, 214, 0.7) !important;
-    -webkit-text-fill-color: rgba(159, 179, 214, 0.7) !important;
-}
-/* browser autofill */
-.stTextInput input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #14204a inset !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
+.stApp { background: #0a0a0a; color: #ededed; }
+header[data-testid="stHeader"], footer, #MainMenu { visibility: hidden; }
+.block-container { max-width: 760px; padding-top: 2.5rem; }
 
-/* hide "Press Enter to submit form" hint */
-[data-testid="InputInstructions"] { display: none !important; }
-
-/* full-width submit button */
-[data-testid="stFormSubmitButton"] { width: 100%; }
-[data-testid="stFormSubmitButton"] > button,
-[data-testid="stFormSubmitButton"] button,
-.stFormSubmitButton > button { width: 100% !important; }
-
-div[data-testid="stFormSubmitButton"] button {
-    background: linear-gradient(90deg, var(--navy), #2c5bd6);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 0.65rem 1rem;
-    font-weight: 700;
-    font-size: 1.05rem;
-    font-family: 'Cairo', sans-serif;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+.badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid #1f3d2b; background: #0d1f15; color: #4ade80;
+    padding: 4px 14px; border-radius: 999px; font-size: 0.85rem;
 }
-div[data-testid="stFormSubmitButton"] button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(44, 91, 214, 0.45);
-    color: white;
-}
+.badge.off { border-color: #4a1f1f; background: #1f0d0d; color: #f87171; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
-/* ---------- Result cards ---------- */
+.title { font-size: 2.2rem; font-weight: 700; margin: 1rem 0 0.4rem; }
+.subtitle { color: #a1a1a1; margin-bottom: 1.8rem; }
+
+.stats { display: flex; gap: 12px; margin-bottom: 2rem; }
+.stat {
+    flex: 1; border: 1px solid #262626; background: #111; border-radius: 12px;
+    padding: 14px; text-align: center;
+}
+.stat b { display: block; font-size: 1.5rem; color: #fff; }
+.stat span { color: #a1a1a1; font-size: 0.85rem; }
+
 .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 1.2rem 1.4rem;
-    margin-top: 1.2rem;
-    animation: fadeInUp 0.7s ease both;
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    border: 1px solid #262626; background: #111; border-radius: 12px;
+    padding: 18px; margin-top: 1rem; line-height: 1.9;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--sky); }
-.card h3 { margin: 0 0 0.6rem 0; color: var(--gold); font-size: 1.1rem; }
-.card .answer { font-size: 1.2rem; line-height: 1.9; color: var(--text); }
-.card ul { margin: 0; padding-right: 1.2rem; }
-.card li { margin-bottom: 0.4rem; color: var(--muted); font-size: 0.9rem; }
-.card a { color: var(--sky); text-decoration: none; word-break: break-all; }
-.card a:hover { text-decoration: underline; }
-.warn { border-color: rgba(232, 163, 61, 0.5); }
+.src { color: #4ade80; font-size: 0.85rem; margin-top: 8px; }
 
-/* ---------- Loader ---------- */
-.loader-wrap { text-align: center; margin-top: 1.5rem; animation: fadeInUp 0.4s ease both; }
-.loader {
-    width: 46px; height: 46px; margin: 0 auto 0.6rem auto;
-    border: 4px solid rgba(126, 200, 232, 0.2);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
+.stTextInput input, .stSelectbox div[data-baseweb="select"] > div {
+    background: #111 !important; color: #ededed !important;
+    border: 1px solid #262626 !important; border-radius: 10px !important;
+    direction: rtl;
 }
-.loader-text { color: var(--muted); animation: pulse 1.4s ease-in-out infinite; }
-
-.footer-note {
-    text-align: center; color: var(--muted); font-size: 0.8rem;
-    margin-top: 2.5rem; opacity: 0.7;
+.stButton > button, .stFormSubmitButton > button {
+    background: #ededed; color: #0a0a0a; border: none; border-radius: 10px;
+    font-weight: 700; width: 100%; padding: 0.55rem 1rem;
 }
-
-/* ---------- Animations ---------- */
-@keyframes fadeInDown { from { opacity: 0; transform: translateY(-25px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInUp   { from { opacity: 0; transform: translateY(25px); }  to { opacity: 1; transform: translateY(0); } }
-@keyframes float      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes spin       { to { transform: rotate(360deg); } }
-@keyframes pulse      { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-
-@media (max-width: 600px) {
-    .hero h1 { font-size: 1.5rem; }
-    .hero img { width: 110px; }
-}
+.stButton > button:hover, .stFormSubmitButton > button:hover { background: #fff; color: #000; }
+.footer { color: #6b6b6b; font-size: 0.85rem; margin-top: 2.5rem; text-align: center; }
+.footer a { color: #a1a1a1; }
 </style>
-"""
-
-st.markdown(CSS, unsafe_allow_html=True)
-
-# ---------- Header ----------
-logo_html = f'<img src="data:image/png;base64,{LOGO_B64}" alt="شعار جامعة قنا">' if LOGO_B64 else ""
-st.markdown(
-    f"""
-    <div class="hero">
-        {logo_html}
-        <h1>الهيكل الإداري لجامعة قنا</h1>
-        <p>اسأل عن القيادات والمناصب الإدارية بالجامعة والكليات</p>
-    </div>
-    """,
+""",
     unsafe_allow_html=True,
 )
 
-# ---------- Form ----------
-with st.form("ask_form"):
-    faculty = st.text_input("الكلية (اختياري)", placeholder="مثال: كلية التربية النوعية")
-    question = st.text_input("سؤالك", placeholder="مثال: من هو وكيل الكلية لشؤون التعليم والطلاب؟")
-    submitted = st.form_submit_button("🔍 اسأل")
 
-# ---------- Result ----------
+# ---------- دوال الـ API ----------
+@st.cache_data(ttl=60)
+def get_health():
+    try:
+        r = requests.get(HEALTH_URL, timeout=10)
+        r.raise_for_status()
+        return r.json()
+    except Exception:
+        return None
+
+
+def ask_api(question: str):
+    """بتجرّب أكتر من صيغة لحد ما واحدة تشتغل. عدّلي الأسماء لو الـ API عندك مختلف."""
+    attempts = [
+        ("post", {"json": {"question": question}}),
+        ("post", {"json": {"q": question}}),
+        ("post", {"json": {"query": question}}),
+        ("get", {"params": {"question": question}}),
+        ("get", {"params": {"q": question}}),
+    ]
+    last_error = None
+    for method, kwargs in attempts:
+        try:
+            r = getattr(requests, method)(ASK_URL, timeout=30, **kwargs)
+            if r.status_code == 200:
+                return r.json()
+            last_error = f"{r.status_code}: {r.text[:200]}"
+        except Exception as e:
+            last_error = str(e)
+    raise RuntimeError(last_error)
+
+
+def extract_answer(data):
+    """بتطلّع الإجابة والمصدر من أشهر أسماء الحقول."""
+    if isinstance(data, str):
+        return data, None
+    answer = next(
+        (data[k] for k in ("answer", "response", "result", "reply", "text") if k in data),
+        None,
+    )
+    source = next(
+        (data[k] for k in ("source", "sources", "url", "source_url", "reference") if k in data),
+        None,
+    )
+    return (answer if answer is not None else data), source
+
+
+# ---------- الواجهة ----------
+health = get_health()
+ok = bool(health and health.get("status") == "ok")
+
+badge_cls = "badge" if ok else "badge off"
+badge_txt = "النظام شغال" if ok else "النظام متوقف"
+st.markdown(
+    f'<span class="{badge_cls}"><span class="dot"></span>{badge_txt}</span>',
+    unsafe_allow_html=True,
+)
+st.markdown('<div class="title">الهيكل الإداري لجامعة قنا</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="subtitle">اسأل عن أي قيادة في الجامعة وكلياتها، '
+    "والإجابة توصلك فوراً بمصدرها الرسمي.</div>",
+    unsafe_allow_html=True,
+)
+
+records = health.get("records", "—") if health else "—"
+updated = health.get("data_updated", "—") if health else "—"
+st.markdown(
+    f"""
+<div class="stats">
+  <div class="stat"><b>{len(COLLEGES) - 1 if len(COLLEGES) > 1 else "—"}</b><span>كلية</span></div>
+  <div class="stat"><b>{records}</b><span>سجل موثق</span></div>
+  <div class="stat"><b style="font-size:1.1rem">{updated}</b><span>آخر تحديث</span></div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+st.markdown("##### اسأل دليل القيادات")
+
+with st.form("ask_form", clear_on_submit=False):
+    college = st.selectbox("الكلية", COLLEGES)
+    question = st.text_input(
+        "سؤالك", placeholder="اكتب سؤالك وابدأ ✨", label_visibility="collapsed"
+    )
+    submitted = st.form_submit_button("إرسال")
+
 if submitted:
     if not question.strip():
-        st.markdown(
-            '<div class="card warn"><h3>تنبيه</h3><div class="answer">اكتبي سؤالك الأول 🙂</div></div>',
-            unsafe_allow_html=True,
-        )
+        st.warning("اكتبي سؤالك الأول.")
     else:
-        loader = st.empty()
-        loader.markdown(
-            '<div class="loader-wrap"><div class="loader"></div>'
-            '<div class="loader-text">جاري البحث في البيانات...</div></div>',
-            unsafe_allow_html=True,
-        )
+        full_q = question if college == "كل الكليات" else f"{college}: {question}"
+        with st.spinner("جاري البحث..."):
+            try:
+                data = ask_api(full_q)
+                answer, source = extract_answer(data)
+                body = answer if isinstance(answer, str) else None
+                if body:
+                    st.markdown(f'<div class="card">{body}</div>', unsafe_allow_html=True)
+                else:
+                    st.json(answer)
+                if source:
+                    st.markdown(
+                        f'<div class="src">المصدر: {source}</div>', unsafe_allow_html=True
+                    )
+            except Exception as e:
+                st.error(f"حصلت مشكلة في الاتصال بالـ API: {e}")
 
-        payload = {"question": question.strip()}
-        if faculty.strip():
-            payload["faculty"] = faculty.strip()
-
-        try:
-            response = requests.post(API_URL, json=payload, timeout=30)
-            data = response.json()
-            error = None
-        except Exception as e:
-            data, error = None, str(e)
-
-        loader.empty()
-
-        if error:
-            st.markdown(
-                '<div class="card warn"><h3>تعذر الاتصال</h3>'
-                '<div class="answer">حصلت مشكلة في الاتصال بالـ API، جربي تاني بعد شوية.</div></div>',
-                unsafe_allow_html=True,
-            )
-        else:
-            answer = html.escape(str(data.get("answer") or "مفيش إجابة متاحة للسؤال ده."))
-            st.markdown(
-                f'<div class="card"><h3>✅ الإجابة</h3><div class="answer">{answer}</div></div>',
-                unsafe_allow_html=True,
-            )
-
-            sources = data.get("sources") or []
-            if sources:
-                items = ""
-                for s in sources:
-                    url = html.escape(str(s.get("url", "")), quote=True)
-                    date = html.escape(str(s.get("retrieved_at", "")))
-                    items += f'<li><a href="{url}" target="_blank">{url}</a> — تاريخ الجلب: {date}</li>'
-                st.markdown(
-                    f'<div class="card"><h3>📚 المصادر</h3><ul>{items}</ul></div>',
-                    unsafe_allow_html=True,
-                )
-
-st.markdown('<div class="footer-note">يعتمد على بيانات منشورة من المصادر الرسمية للجامعة</div>', unsafe_allow_html=True)
+st.markdown(
+    f"""
+<div class="footer">
+  API · <a href="{API_BASE}/docs" target="_blank">/docs</a> ·
+  <a href="{API_BASE}/health" target="_blank">/health</a>
+</div>
+""",
+    unsafe_allow_html=True,
+)
