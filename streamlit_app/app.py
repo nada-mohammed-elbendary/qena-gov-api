@@ -244,4 +244,4 @@ if submitted:
                     unsafe_allow_html=True,
                 )
 
-st.markdown('<div class="footer-note">مشروع تخرج - هندسة الذكاء الاصطناعي</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-note">يعتمد على بيانات منشورة من المصادر الرسمية للجامعة</div>', unsafe_allow_html=True)
