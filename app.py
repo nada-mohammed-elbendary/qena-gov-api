@@ -189,6 +189,17 @@ def ask(req: AskRequest) -> dict:
         return {"status": "not_found", "answer": "حدث خطأ غير متوقع أثناء معالجة السؤال، حاول مرة أخرى.", "sources": []}
 
 
+@app.get("/ask", response_model=AskResponse, response_model_exclude_none=True)
+def ask_get(question: Optional[str] = None, faculty: Optional[str] = None) -> dict:
+    """Same as POST /ask, with the question in the URL: /ask?question=...&faculty=..."""
+    if question is None:
+        return {"status": "needs_clarification",
+                "answer": "Qena University Administrative Structure API is running. "
+                          "Send POST /ask with JSON {\"question\": \"...\"} or GET /ask?question=... . Docs: /docs",
+                "sources": []}
+    return ask(AskRequest(question=question[:5000], faculty=(faculty or None) and faculty[:200]))
+
+
 @lru_cache(maxsize=1)
 def _data_cache(mtime: float) -> pd.DataFrame:
     return pd.read_csv(DATA_FILE, encoding="utf-8-sig").fillna("")
