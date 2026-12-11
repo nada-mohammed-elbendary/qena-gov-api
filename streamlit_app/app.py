@@ -90,21 +90,49 @@ html, body, .stApp, [class*="css"] {
     color: var(--muted) !important;
     font-weight: 600;
 }
-.stTextInput input {
-    background: rgba(255, 255, 255, 0.07) !important;
-    color: var(--text) !important;
-    border: 1px solid var(--border) !important;
+
+/* dark input wrappers (fixes white box) */
+div[data-baseweb="input"],
+div[data-baseweb="base-input"],
+.stTextInput > div > div {
+    background-color: rgba(255, 255, 255, 0.07) !important;
     border-radius: 12px !important;
-    text-align: right;
-    font-family: 'Cairo', sans-serif !important;
-    transition: all 0.25s ease;
+    border-color: var(--border) !important;
 }
-.stTextInput input:focus {
+div[data-baseweb="input"]:focus-within {
     border-color: var(--sky) !important;
     box-shadow: 0 0 0 3px rgba(126, 200, 232, 0.25) !important;
 }
+.stTextInput input,
+.stTextInput input:focus,
+.stTextInput input:active {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: var(--gold) !important;
+    text-align: right;
+    font-family: 'Cairo', sans-serif !important;
+}
+.stTextInput input::placeholder {
+    color: rgba(159, 179, 214, 0.7) !important;
+    -webkit-text-fill-color: rgba(159, 179, 214, 0.7) !important;
+}
+/* browser autofill */
+.stTextInput input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #14204a inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* hide "Press Enter to submit form" hint */
+[data-testid="InputInstructions"] { display: none !important; }
+
+/* full-width submit button */
+[data-testid="stFormSubmitButton"] { width: 100%; }
+[data-testid="stFormSubmitButton"] > button,
+[data-testid="stFormSubmitButton"] button,
+.stFormSubmitButton > button { width: 100% !important; }
+
 div[data-testid="stFormSubmitButton"] button {
-    width: 100%;
     background: linear-gradient(90deg, var(--navy), #2c5bd6);
     color: white;
     border: none;
@@ -120,12 +148,6 @@ div[data-testid="stFormSubmitButton"] button:hover {
     box-shadow: 0 10px 25px rgba(44, 91, 214, 0.45);
     color: white;
 }
-/* hide "Press Enter to submit form" hint */
-[data-testid="InputInstructions"] { display: none !important; }
-
-/* full-width submit button */
-[data-testid="stFormSubmitButton"] { width: 100%; }
-[data-testid="stFormSubmitButton"] button { width: 100% !important; }
 
 /* ---------- Result cards ---------- */
 .card {
