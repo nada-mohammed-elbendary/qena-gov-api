@@ -1,0 +1,8 @@
+# Runtime dependencies of the API + web UI (versions tested together with Python 3.12).
+# Upgrade deliberately: run `make test` after changing any of them.
+fastapi==0.167.0
+uvicorn==0.56.0
+pydantic==2.14.4
+pandas==3.0.6
+numpy==2.5.4
+scikit-learn==1.9.1     # character n-gram TF-IDF vectors (the default search backend)

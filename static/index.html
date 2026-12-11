@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الهيكل الإداري لجامعة قنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#1b2a33; --muted:#66757e; --line:#e3dfd5;
+  --brand:#0f4c5c; --brand-2:#17697c; --gold:#c9993a; --soft:#e8f1f3;
+  --ok:#1f7a4d; --ok-bg:#e3f4ea; --warn:#9a6a00; --warn-bg:#fdf1d6; --bad:#a33a3a; --bad-bg:#fbe5e5; --info:#2a5d9f; --info-bg:#e4edf9;
+  --shadow:0 1px 2px rgba(20,40,50,.06),0 8px 24px rgba(20,40,50,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1a1f; --surface:#17252c; --ink:#e8eef0; --muted:#93a4ac; --line:#26373f; --soft:#1c3640;
+  --ok-bg:#16382a; --warn-bg:#3b3015; --bad-bg:#3d2020; --info-bg:#1b2e48; --ok:#6fd3a0; --warn:#e8c066; --bad:#f09a9a; --info:#8bb6ee; --brand:#6cc0d1; --brand-2:#6cc0d1;}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+a{color:var(--brand-2)}
+.hero{background:linear-gradient(135deg,#0b3a47,#0f4c5c 55%,#17697c);color:#fff;padding:34px 20px 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(201,153,58,.22),transparent 40%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800}
+.hero p{opacity:.85;max-width:620px;margin-top:4px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:3px 12px;border-radius:99px;font-size:.8rem;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#e0b04f}
+main{max-width:1040px;margin:-44px auto 40px;padding:0 16px;position:relative;z-index:2}
+.tabs{display:flex;gap:6px;background:var(--surface);padding:6px;border-radius:14px;box-shadow:var(--shadow);width:fit-content;margin-bottom:16px;border:1px solid var(--line)}
+.tab{border:0;background:none;font:inherit;font-weight:700;padding:8px 22px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.tab.on{color:#0b1a20}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+
+/* chat */
+.chat{display:flex;flex-direction:column;height:min(70vh,640px)}
+.chat-top{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-top label{font-size:.85rem;color:var(--muted);font-weight:600}
+select,input[type=text],input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);outline:none}
+select:focus,input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--soft)}
+.msgs{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:420px}
+.empty .ic{font-size:2.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.88rem;padding:6px 14px;border-radius:99px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--gold);background:var(--soft)}
+.m{max-width:82%;padding:10px 16px;border-radius:16px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.m.u{align-self:flex-start;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+@media (prefers-color-scheme:dark){.m.u{color:#0b1a20}}
+.m.a{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m .txt{white-space:pre-line}
+.st{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 10px;border-radius:99px;margin-bottom:4px}
+.st.answered{background:var(--ok-bg);color:var(--ok)}
+.st.not_published{background:var(--warn-bg);color:var(--warn)}
+.st.needs_clarification{background:var(--info-bg);color:var(--info)}
+.st.not_found,.st.error{background:var(--bad-bg);color:var(--bad)}
+.src{margin-top:8px;font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.src a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.4}}
+.part{padding:6px 0}.part+.part{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.qe{font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.src summary{cursor:pointer}
+.tools{display:flex;gap:6px;margin-top:6px}
+.mini{border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:.72rem;padding:1px 10px;border-radius:99px;cursor:pointer}
+.mini:hover{border-color:var(--gold);color:var(--ink)}
+.facchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.facchips .chip{font-size:.78rem;padding:3px 10px}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.composer input{flex:1}
+.btn{border:0;background:var(--gold);color:#1b1405;font:inherit;font-weight:800;padding:8px 24px;border-radius:10px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* directory */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:14px 18px}
+.stat b{font-size:1.7rem;color:var(--brand);display:block;line-height:1.2}
+.stat span{color:var(--muted);font-size:.85rem}
+.sec{font-size:1.05rem;font-weight:800;margin:20px 4px 10px}
+.leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.person{padding:14px 16px;border-inline-start:4px solid var(--gold)}
+.person small{color:var(--muted);display:block;font-size:.78rem}
+.person b{font-size:1rem}
+.bar{display:flex;gap:10px;margin:6px 0 12px}
+.bar input{flex:1}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fac{padding:16px;cursor:pointer;transition:.15s;text-align:right;font:inherit;color:inherit}
+.fac:hover{transform:translateY(-3px);border-color:var(--gold)}
+.fac h3{font-size:1rem;color:var(--brand);margin-bottom:4px}
+.fac .dn{font-size:.85rem;color:var(--muted)}
+.fac .meta{margin-top:8px;font-size:.75rem;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.row:last-child{border:0}
+.row .t{color:var(--muted)}
+.row .n{font-weight:700;text-align:left}
+.na{color:var(--warn);font-weight:600}
+dialog{border:0;border-radius:20px;padding:0;max-width:560px;width:92%;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:85vh}
+dialog::backdrop{background:rgba(8,20,26,.55);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:var(--brand);color:#fff;position:sticky;top:0}
+@media (prefers-color-scheme:dark){.dh{color:#0b1a20}}
+.dh h2{font-size:1.1rem}
+.x{background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer;line-height:1}
+.db{padding:6px 22px 20px;overflow-y:auto;max-height:calc(85vh - 60px)}
+.db h4{margin:14px 0 2px;font-size:.9rem;color:var(--gold)}
+.ask-btn{margin-top:12px;width:100%}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 16px 30px}
+@media (max-width:600px){.m{max-width:94%}.tab{padding:8px 14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="badge"><i class="dot"></i> <span id="upd">بيانات من الموقع الرسمي</span></span>
+  <h1>الهيكل الإداري لجامعة قنا</h1>
+  <p>اسأل عن رئيس الجامعة أو العميد أو رئيس القسم، أو تصفّح دليل القيادات في الكليات الـ18.</p>
+</div></header>
+
+<main>
+  <nav class="tabs" aria-label="الأقسام">
+    <button class="tab on" data-t="ask">💬 اسأل</button>
+    <button class="tab" data-t="dir">🏛️ الدليل</button>
+  </nav>
+
+  <section id="ask" class="card chat">
+    <div class="chat-top">
+      <label for="fac">الكلية (اختياري):</label>
+      <select id="fac"><option value="">— غير محددة —</option></select>
+      <button class="mini" id="clr" style="margin-inline-start:auto">🗑️ مسح المحادثة</button>
+    </div>
+    <div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="المحادثة">
+      <div class="empty" id="empty">
+        <div class="ic">🎓</div>
+        <b>اسألني عن أي منصب إداري في الجامعة</b>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="composer">
+      <input type="text" id="q" aria-label="اكتب سؤالك" maxlength="800" placeholder="اكتب سؤالك هنا… (ممكن أكتر من سؤال في رسالة واحدة)" autocomplete="off">
+      <button class="btn" id="send" type="button">إرسال</button>
+    </div>
+  </section>
+
+  <section id="dir" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="sec">قيادات الجامعة</div>
+    <div class="leaders" id="leaders"></div>
+    <div class="sec">الكليات</div>
+    <div class="bar"><input type="search" id="fs" aria-label="بحث في الدليل" placeholder="ابحث عن كلية أو قسم أو اسم شخص…"></div>
+    <div class="fgrid" id="fgrid"></div>
+  </section>
+</main>
+<noscript><p style="text-align:center;padding:20px">هذه الصفحة تحتاج تفعيل JavaScript.</p></noscript>
+
+<dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button class="x" id="dx" aria-label="إغلاق">×</button></div><div class="db" id="dbody"></div></dialog>
+<footer>المصدر: الموقع الرسمي لجامعة قنا — البيانات للمراجعة وليست بديلاً عن الإعلانات الرسمية</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const NA='غير متاح';
+const SUG=['من هو رئيس الجامعة وعميد كلية العلوم؟','كام كلية في الجامعة؟','من هم نواب رئيس الجامعة؟','مين رئيس قسم الجيولوجيا؟','قيادات كلية الحقوق'];
+let rows=[],faculties=[];
+
+// tabs
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  $('#ask').classList.toggle('hidden',b.dataset.t!=='ask');
+  $('#dir').classList.toggle('hidden',b.dataset.t!=='dir');
+});
+
+// chat
+const dec=u=>{try{return decodeURI(u)}catch(e){return u}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LBL={answered:'تمت الإجابة',not_published:'غير منشور',needs_clarification:'محتاج توضيح',not_found:'غير موجود',error:'خطأ'};
+function add(cls,html){$('#empty')?.remove();const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;$('#msgs').append(d);$('#msgs').scrollTop=1e9;return d}
+let lastQ='';
+function srcHtml(list){
+  if(!list||!list.length)return '';
+  const links=list.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(dec(x.url))}</a>`).join('');
+  const head=`المصدر (${esc(list[0].retrieved_at)})`;
+  return list.length>2?`<div class="src"><details><summary>${head} — ${list.length} روابط</summary>${links}</details></div>`:`<div class="src">${head}:${links}</div>`;
+}
+function partHtml(p,multi){
+  return `<div class="part">${multi&&p.question?`<div class="qe">${esc(p.question)}</div>`:''}<span class="st ${p.status}">${LBL[p.status]||p.status}</span><div class="txt">${esc(p.answer)}</div>${srcHtml(p.sources)}</div>`;
+}
+async function ask(text){
+  text=(text||$('#q').value).trim(); if(!text)return;
+  lastQ=text;
+  $('#q').value='';$('#send').disabled=true;
+  add('u',esc(text));
+  const w=add('a','<div class="typing"><span></span><span></span><span></span></div>');
+  try{
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,faculty:$('#fac').value||null})});
+    if(!r.ok){w.innerHTML='<span class="st error">'+(r.status===429?'ازدحام':'خطأ')+'</span><div>'+(r.status===429?'طلبات كتير في وقت قصير، استنى دقيقة وجرّب تاني.':'تعذّر معالجة السؤال، جرّب صياغة تانية أو أقصر.')+'</div>';return}
+    const j=await r.json();
+    const multi=Array.isArray(j.answers)&&j.answers.length>1;
+    let h=multi?j.answers.map(p=>partHtml(p,true)).join(''):partHtml(j,false);
+    h+=`<div class="tools"><button class="mini" data-copy>نسخ الإجابة</button></div>`;
+    if(j.status==='needs_clarification'&&!multi&&/الكلية/.test(j.answer)&&faculties.length)
+      h+=`<div class="facchips">${faculties.map(c=>`<button class="chip" data-fac="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+    w.innerHTML=h;w.dataset.text=j.answer;
+    if(j.faculty&&faculties.includes(j.faculty))$('#fac').value=j.faculty;
+  }catch(e){w.innerHTML='<span class="st error">خطأ</span><div>مقدرتش أوصل للخادم، تأكد إنه شغال.</div>'}
+  finally{$('#send').disabled=false;$('#q').focus();$('#msgs').scrollTop=1e9}
+}
+$('#msgs').onclick=e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){navigator.clipboard?.writeText(c.closest('.m').dataset.text||'');c.textContent='تم النسخ ✓';return}
+  const f=e.target.closest('[data-fac]');
+  if(f){$('#fac').value=f.dataset.fac;ask(lastQ)}
+};
+$('#clr').onclick=()=>{$('#msgs').innerHTML='<div class="empty" id="empty"><div class="ic">🎓</div><b>اسألني عن أي منصب إداري في الجامعة</b><div class="chips" id="chips"></div></div>';$('#chips').innerHTML=SUG.map(x=>`<button class="chip">${x}</button>`).join('');$('#chips').onclick=e=>{if(e.target.classList.contains('chip'))ask(e.target.textContent)};$('#fac').value='';lastQ=''};
+$('#send').onclick=()=>ask();
+$('#q').onkeydown=e=>{if(e.key==='Enter')ask()};
+$('#chips').innerHTML=SUG.map(s=>`<button class="chip">${s}</button>`).join('');
+$('#chips').onclick=e=>{if(e.target.classList.contains('chip'))ask(e.target.textContent)};
+
+// directory
+const nm=r=>r.name&&r.name!==NA?`<span class="n">${esc(r.name)}</span>`:`<span class="n na">${NA}</span>`;
+function facInfo(c){
+  const rs=rows.filter(r=>r.college===c);
+  return {rs,dean:rs.find(r=>r.level==='كلية'&&r.position==='عميد كلية'),depts:[...new Set(rs.filter(r=>r.level==='قسم').map(r=>r.department))]};
+}
+function renderFacs(q=''){
+  q=q.trim();
+  const list=faculties.filter(c=>!q||c.includes(q)||rows.some(r=>r.college===c&&(r.department.includes(q)||r.name.includes(q))));
+  $('#fgrid').innerHTML=list.map(c=>{const f=facInfo(c);
+    return `<button class="card fac" data-c="${esc(c)}"><h3>${esc(c)}</h3><div class="dn">العميد: ${f.dean&&f.dean.name!==NA?esc(f.dean.name):NA}</div><div class="meta">${f.depts.length} قسم</div></button>`}).join('')||'<div class="empty">مفيش نتائج</div>';
+}
+function openFac(c){
+  const {rs,depts}=facInfo(c);
+  const lead=rs.filter(r=>r.level==='كلية');
+  let h='<h4>إدارة الكلية</h4>'+(lead.map(r=>`<div class="row"><span class="t">${esc(r.title)}</span>${nm(r)}</div>`).join('')||'<div class="row t">لا توجد بيانات</div>');
+  if(depts.length){h+='<h4>الأقسام</h4>'+depts.map(d=>{const r=rs.find(x=>x.level==='قسم'&&x.department===d);
+    const role=r.position&&r.position!=='-'?r.position:'';
+    return `<div class="row"><span class="t">${esc(d)}${role?' — '+esc(role):''}</span>${r.name&&r.name!=='-'?nm(r):''}</div>`}).join('')}
+  $('#dt').textContent=c;
+  $('#dbody').innerHTML=h+`<button class="btn ask-btn" id="goask">اسأل عن ${esc(c)}</button>`;
+  $('#goask').onclick=()=>{$('#dlg').close();$('#fac').value=c;document.querySelector('[data-t=ask]').click();$('#q').focus()};
+  $('#dlg').showModal();
+}
+$('#fgrid').onclick=e=>{const b=e.target.closest('.fac');if(b)openFac(b.dataset.c)};
+$('#dx').onclick=()=>$('#dlg').close();
+$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#fs').oninput=e=>renderFacs(e.target.value);
+
+fetch('/health').then(r=>r.json()).then(h=>{
+  if(h.data_updated){const d=new Date(h.data_updated+'T00:00:00');
+    if(!isNaN(d))$('#upd').textContent='بيانات رسمية — محدّثة '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}
+}).catch(()=>{});
+fetch('/api/directory').then(r=>r.json()).then(j=>{
+  rows=j.rows;
+  faculties=[...new Set(rows.filter(r=>r.college&&r.college!=='-').map(r=>r.college))];
+  $('#fac').innerHTML+=faculties.map(c=>`<option>${esc(c)}</option>`).join('');
+  const named=rows.filter(r=>r.name&&r.name!==NA&&r.name!=='-').length;
+  $('#stats').innerHTML=[[faculties.length,'كلية'],[new Set(rows.filter(r=>r.level==='قسم').map(r=>r.college+r.department)).size,'قسم'],[named,'اسم موثّق'],[rows.length,'سجل']]
+    .map(([n,l])=>`<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#leaders').innerHTML=rows.filter(r=>r.level==='جامعة').map(r=>`<div class="card person"><small>${esc(r.title)}</small><b>${esc(r.name)}</b></div>`).join('');
+  renderFacs();
+});
+</script>
+</body>
+</html>

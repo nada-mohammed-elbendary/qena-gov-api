@@ -1,0 +1,5 @@
+# Data team only (scrape.py / build.py / check_data.py). Not needed to run the API.
+pandas==3.0.6
+requests==2.34.2
+beautifulsoup4==4.15.0
+pypdf==6.17.0

@@ -1,0 +1,66 @@
+﻿severity,check,college,department,title,name,detail,source_url
+REVIEW,person_in_two_roles,كلية التجارة,-,عميد كلية التجارة,أبو الحمد مصطفى صالح,عميد كلية التجارة (كلية التجارة) + رئيس قسم المحاسبة (كلية التجارة),https://www.svu.edu.eg/faculties/com/عميد-الكلية/
+REVIEW,person_in_two_roles,كلية علوم الرياضة,-,وكيل كلية علوم الرياضة لشئون الدراسات العليا والبحوث,أحمد عبد السلام عطيتو,وكيل كلية علوم الرياضة لشئون الدراسات العليا والبحوث (كلية علوم الرياضة) + رئيس قسم علوم الصحة الرياضية (كلية علوم الرياضة),https://www.svu.edu.eg/ar/انطلاق-فعاليات-المؤتمر-العلمي-لكلية-ع/
+REVIEW,person_in_two_roles,كلية الطب البيطري,-,وكيل كلية الطب البيطري لشئون الدراسات العليا والبحوث,أشرف أحمد الغنيمي الهادي,وكيل كلية الطب البيطري لشئون الدراسات العليا والبحوث (كلية الطب البيطري) + رئيس قسم الأدوية (كلية الطب البيطري),https://www.svu.edu.eg/faculties/vet/وكيل-الكلية-لشئون-الدراسات-العليا/
+REVIEW,person_in_two_roles,كلية التمريض,-,وكيل كلية التمريض لشئون التعليم والطلاب,إيمان عبد العزيز,وكيل كلية التمريض لشئون التعليم والطلاب (كلية التمريض) + رئيس قسم تمريض الأطفال (كلية التمريض),https://www.svu.edu.eg/faculties/nurs/وكيل-الكلية-لشئون-التعليم-والطلاب/
+REVIEW,person_in_two_roles,كلية التمريض,-,وكيل كلية التمريض للدراسات العليا والبحوث,إيمان محمد أحمد الشاذلي,وكيل كلية التمريض للدراسات العليا والبحوث (كلية التمريض) + رئيس قسم إدارة التمريض (كلية التمريض),https://www.svu.edu.eg/faculties/nurs/وكيل-الكلية-لشئون-البحوث-والدراسات-ال/
+REVIEW,person_in_two_roles,كلية الطب,-,وكيل كلية الطب لشئون الدراسات العليا والبحوث,سيد عبد الحميد,وكيل كلية الطب لشئون الدراسات العليا والبحوث (كلية الطب) + رئيس قسم جراحة العظام (كلية الطب),https://www.svu.edu.eg/ar/جامعة-قنا-تواصل-نشر-الوعي-بالبصمة-الكر/
+REVIEW,person_in_two_roles,كلية التجارة,-,وكيل كلية التجارة لشئون التعليم والطلاب,صدام حسين أحمد بخيت,وكيل كلية التجارة لشئون التعليم والطلاب (كلية التجارة) + رئيس قسم الأساليب الكمية (كلية التجارة),https://www.svu.edu.eg/faculties/com/الادارة-العليا/وكيل-الكلية-لشئون-التعليم-والطلاب/
+REVIEW,person_in_two_roles,كلية الطب,-,وكيل كلية الطب لشئون التعليم والطلاب,محمد حسني حسان,وكيل كلية الطب لشئون التعليم والطلاب (كلية الطب) + رئيس قسم الكيمياء الحيوية الطبية (كلية الطب),https://www.svu.edu.eg/faculties/med/عميد-الكلية/وكلاء-الكلية/
+REVIEW,person_in_two_roles,كلية التربية,-,وكيل كلية التربية لشئون خدمة المجتمع وتنمية البيئة,محمد صبري الأنصاري,وكيل كلية التربية لشئون خدمة المجتمع وتنمية البيئة (كلية التربية) + رئيس قسم التربية المقارنة والإدارة التعليمية (كلية التربية),https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يتفقد-أعمال-تطوير-ورفع-2/
+REVIEW,person_in_two_roles,كلية العلوم,-,وكيل كلية العلوم لشئون الدراسات العليا والبحوث,محمد يوسف علي,وكيل كلية العلوم لشئون الدراسات العليا والبحوث (كلية العلوم) + رئيس قسم الجيولوجيا (كلية العلوم),https://www.svu.edu.eg/faculties/sci/wp-content/uploads/2025/10/دليل-الكلية-2025_3_.pdf#page=9
+REVIEW,short_name,-,-,رئيس جامعة قنا,أحمد عكاوي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,short_name,-,-,نائب رئيس الجامعة لشئون التعليم والطلاب,أشرف موسى,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,short_name,-,-,نائب رئيس الجامعة لشئون خدمة المجتمع وتنمية البيئة,محمد سعيد,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,short_name,-,-,أمين عام الجامعة,طروب طلبة,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,short_name,كلية التربية,-,أمين كلية التربية,هشام السمان,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/edu/
+REVIEW,short_name,كلية العلوم,-,وكيل كلية العلوم لشئون التعليم والطلاب,جمال عبدالله,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يتفقد-ساحتي-كليتي-العلو/
+REVIEW,repeated_word_in_name,كلية العلوم,قسم الفيزياء,رئيس قسم الفيزياء,أبو الوفا أبو الوفا المعارف محمد سالم,repeated: أبو الوفا,https://www.svu.edu.eg/faculties/sci/wp-content/uploads/2025/10/دليل-الكلية-2025_3_.pdf#page=9
+REVIEW,short_name,كلية الآداب,قسم علم النفس,رئيس قسم علم النفس,سعاد سعيد,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/art/departments/قسـم-علم-النفس/
+REVIEW,short_name,كلية الطب البيطري,قسم الجراحة,رئيس قسم الجراحة,الحسين البدري,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/vet/برعاية-رئيس-جامعة-قنا-نجاح-فريق-جراحة/
+REVIEW,repeated_word_in_name,كلية الطب البيطري,قسم الفسيولوجيا,رئيس قسم الفسيولوجيا,حسن أحمد أحمد محمد يونس,repeated: أحمد,https://www.svu.edu.eg/faculties/vet/departments/قسم-الفسيولوجيا/رئيس-قسم-الفسيولوجيا/
+REVIEW,short_name,كلية التربية النوعية,-,أمين كلية التربية النوعية,بهاء الراوي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/ختام-المهرجان-الثقافي-والفني-بجامعة-ق/
+REVIEW,short_name,كلية التربية النوعية,-,وكيل كلية التربية النوعية لشئون التعليم والطلاب,أحمد حلمي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يشهد-إبداعات-طلاب-الترب/
+REVIEW,short_name,كلية التجارة,-,وكيل كلية التجارة لشئون خدمة المجتمع وتنمية البيئة,محمد عزام,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/ندوة-توعوية-بكلية-التجارة-بجامعة-قنا-ح/
+REVIEW,short_name,كلية الزراعة,-,وكيل كلية الزراعة لشئون خدمة المجتمع وتنمية البيئة,أحمد سرحان,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/كلية-الزراعة-بجامعة-قنا-تحول-مقررًا-در/
+REVIEW,short_name,كلية الزراعة,قسم الاقتصاد والإرشاد الزراعي,رئيس قسم الاقتصاد والإرشاد الزراعي,ولاء محمود,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/كلية-الزراعة-بجامعة-قنا-تحول-مقررًا-در/
+REVIEW,short_name,كلية الزراعة,قسم وقاية النبات,رئيس قسم وقاية النبات,رفعت علوي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/agr/departments/plantprotec/supervisor/
+REVIEW,short_name,كلية الآثار,-,أمين كلية الآثار,طارق السيد,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/arch/تكريم-الأستاذ-الدكتور-عميد-الكلية-وال/
+REVIEW,short_name,كلية الطب,قسم الفسيولوجيا الطبية,رئيس قسم الفسيولوجيا الطبية,رنا توغان,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/med/حفل-استقبال-الطلاب-الجدد-والقدامى/
+REVIEW,short_name,كلية الطب,قسم الصحة العامة وطب المجتمع,المشرف على قسم الصحة العامة وطب المجتمع,أحمد حاني,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/med/departments/قسم-الصحه-العامه/المشرف-علي-القسم/
+REVIEW,short_name,كلية الطب,قسم الطب الطبيعي والروماتيزم والتأهيل,المشرف على قسم الطب الطبيعي والروماتيزم والتأهيل,خالد زكي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/med/departments/قسم-الطب-الطبيعى-والروماتيزم/المشرف-على-قسم-الطب-الطبيعى-والروماتي/
+REVIEW,short_name,كلية علوم الرياضة,-,عميد كلية علوم الرياضة,محمود لبيب,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/انطلاق-فعاليات-المؤتمر-العلمي-لكلية-ع/
+REVIEW,repeated_word_in_name,كلية التمريض,قسم تمريض المسنين,رئيس قسم تمريض المسنين,نادية عمر إمام إمام عبد الناصر,repeated: إمام,https://www.svu.edu.eg/faculties/nurs/departments/قسم-تمريض-المسنين/
+REVIEW,short_name,كلية الهندسة,-,عميد كلية الهندسة,عصام عبيد,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/ندوة-توعوية-بهندسة-قنا-تناقش-مكافحة-ال/
+REVIEW,short_name,كلية الهندسة,-,وكيل كلية الهندسة لشئون خدمة المجتمع وتنمية البيئة,فرج خضاري,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/جامعة-قنا-تنظم-ندوة-توعوية-بكلية-الهند/
+REVIEW,short_name,كلية الهندسة,قسم الهندسة الكهربائية,رئيس قسم الهندسة الكهربائية,شاذلي عبده,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/هندسة-قنا-تنظم-زيارة-علمية-لمحطة-محولا/
+REVIEW,short_name,كلية الإعلام وتكنولوجيا الاتصال,-,وكيل كلية الإعلام وتكنولوجيا الاتصال لشئون الدراسات العليا,كريمة كمال,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/media_files/2026/05/april2026.pdf#page=141
+REVIEW,short_name,كلية الإعلام وتكنولوجيا الاتصال,قسم الإذاعة والتليفزيون,المشرف على قسم الإذاعة والتليفزيون,رشا الحبروني,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/faculties/mass/departments/قسم-الإذاعة-والتليفزيون/
+REVIEW,short_name,كلية العلاج الطبيعي,-,عميد كلية العلاج الطبيعي,محمود الشاذلي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/ندوة-بكلية-العلاج-الطبيعي-بجامعة-قنا-ل/
+REVIEW,short_name,كلية الحاسبات والمعلومات,-,أمين كلية الحاسبات والمعلومات,وفاء محارب,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/كلية-الحاسبات-والمعلومات-بجامعة-قنا-ت/
+REVIEW,short_name,كلية الحاسبات والمعلومات,-,وكيل كلية الحاسبات والمعلومات بجامعة قنا لشئون التعليم والطلاب,نهلة فتحي,only 2 word(s); compare with the official full name,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-المعرض-الطلابي-ال/
+REVIEW,leadership_from_news,-,-,رئيس جامعة قنا,أحمد عكاوي,university leadership sourced from a news article; prefer the official leadership page,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,leadership_from_news,-,-,نائب رئيس الجامعة لشئون التعليم والطلاب,أشرف موسى,university leadership sourced from a news article; prefer the official leadership page,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,leadership_from_news,-,-,نائب رئيس الجامعة لشئون الدراسات العليا والبحوث,محمد وائل عبد العظيم,university leadership sourced from a news article; prefer the official leadership page,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,leadership_from_news,-,-,نائب رئيس الجامعة لشئون خدمة المجتمع وتنمية البيئة,محمد سعيد,university leadership sourced from a news article; prefer the official leadership page,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+REVIEW,leadership_from_news,-,-,أمين عام الجامعة,طروب طلبة,university leadership sourced from a news article; prefer the official leadership page,https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/
+INFO,unpublished_department_heads,كلية الإعلام وتكنولوجيا الاتصال,,,,1 of 4 departments have no published head,
+INFO,unpublished_department_heads,كلية التمريض,,,,1 of 9 departments have no published head,
+INFO,unpublished_department_heads,كلية الحقوق,,,,4 of 4 departments have no published head,
+INFO,unpublished_department_heads,كلية الصيدلة,,,,9 of 10 departments have no published head,
+INFO,unpublished_department_heads,كلية الطب,,,,1 of 33 departments have no published head,
+INFO,unpublished_department_heads,كلية الطب البيطري,,,,12 of 18 departments have no published head,
+INFO,unpublished_department_heads,كلية العلاج الطبيعي,,,,5 of 7 departments have no published head,
+REVIEW,unresolved_faculty_roles,كلية الآداب,,,,not found yet: وكيل الدراسات العليا,
+REVIEW,unresolved_faculty_roles,كلية الطب البيطري,,,,not found yet: أمين | وكيل التعليم والطلاب,
+REVIEW,unresolved_faculty_roles,كلية التجارة,,,,not found yet: وكيل الدراسات العليا,
+REVIEW,unresolved_faculty_roles,كلية الزراعة,,,,not found yet: وكيل التعليم والطلاب,
+REVIEW,unresolved_faculty_roles,كلية الآثار,,,,not found yet: وكيل خدمة المجتمع,
+REVIEW,unresolved_faculty_roles,كلية الحقوق,,,,not found yet: وكيل خدمة المجتمع,
+REVIEW,unresolved_faculty_roles,كلية علوم الرياضة,,,,not found yet: وكيل التعليم والطلاب | وكيل خدمة المجتمع,
+REVIEW,unresolved_faculty_roles,كلية الهندسة,,,,not found yet: وكيل التعليم والطلاب | وكيل الدراسات العليا,
+REVIEW,unresolved_faculty_roles,كلية طب الفم والأسنان,,,,not found yet: وكيل التعليم والطلاب | وكيل الدراسات العليا,
+REVIEW,unresolved_faculty_roles,كلية العلاج الطبيعي,,,,not found yet: وكيل التعليم والطلاب,
+REVIEW,unresolved_faculty_roles,كلية الصيدلة,,,,not found yet: عميد | أمين | وكيل خدمة المجتمع,
+REVIEW,unresolved_faculty_roles,كلية الحاسبات والمعلومات,,,,not found yet: وكيل الدراسات العليا | وكيل خدمة المجتمع,
+INFO,rows_from_news_articles,,,,,40 of 231 rows (17%) cite a news article,

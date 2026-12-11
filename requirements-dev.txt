@@ -1,0 +1,5 @@
+# Everything needed to run the full test-suite.
+-r requirements.txt
+-r requirements-data.txt
+httpx==0.29.0
+pytest>=8

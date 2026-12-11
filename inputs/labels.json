@@ -1,0 +1,93 @@
+{
+  "roles": [
+    {
+      "code": "president",
+      "level": "جامعة",
+      "position": "رئيس الجامعة",
+      "coverage_label": ""
+    },
+    {
+      "code": "university_deputy",
+      "level": "جامعة",
+      "position": "نائب رئيس الجامعة",
+      "coverage_label": ""
+    },
+    {
+      "code": "secretary_general",
+      "level": "جامعة",
+      "position": "أمين عام الجامعة",
+      "coverage_label": ""
+    },
+    {
+      "code": "dean",
+      "level": "كلية",
+      "position": "عميد كلية",
+      "coverage_label": "عميد"
+    },
+    {
+      "code": "secretary",
+      "level": "كلية",
+      "position": "أمين كلية",
+      "coverage_label": "أمين"
+    },
+    {
+      "code": "student_affairs",
+      "level": "كلية",
+      "position": "وكيل كلية",
+      "coverage_label": "وكيل التعليم والطلاب"
+    },
+    {
+      "code": "postgraduate",
+      "level": "كلية",
+      "position": "وكيل كلية",
+      "coverage_label": "وكيل الدراسات العليا"
+    },
+    {
+      "code": "community",
+      "level": "كلية",
+      "position": "وكيل كلية",
+      "coverage_label": "وكيل خدمة المجتمع"
+    },
+    {
+      "code": "chair",
+      "level": "قسم",
+      "position": "رئيس قسم",
+      "coverage_label": ""
+    },
+    {
+      "code": "supervisor",
+      "level": "قسم",
+      "position": "مشرف قسم",
+      "coverage_label": ""
+    },
+    {
+      "code": "department",
+      "level": "قسم",
+      "position": "-",
+      "coverage_label": ""
+    }
+  ],
+  "unavailable": "غير متاح",
+  "sample_faculty": "كلية العلوم",
+  "discovery_words": [
+    "قسم",
+    "الأقسام",
+    "عميد",
+    "وكلاء",
+    "وكيل",
+    "أمين",
+    "القيادات",
+    "الإدارة العليا",
+    "مجلس الكلية",
+    "department",
+    "dean"
+  ],
+  "role_words": [
+    "عميد",
+    "وكيل",
+    "رئيس قسم",
+    "أمين الكل",
+    "امين الكل"
+  ],
+  "proposed_source": "رابط مقترح"
+}

@@ -1,0 +1,499 @@
+[
+  {
+    "id": "Q01",
+    "request": {
+      "question": "مين رئيس جامعة جنوب الوادي الحكومية؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "رئيس جامعة قنا — أحمد عكاوي.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q02",
+    "request": {
+      "question": "من هو أمين عام جامعة قنا؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "أمين عام الجامعة — طروب طلبة.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q03",
+    "request": {
+      "question": "مين نائب رئيس الجامعة لشؤون التعليم والطلاب؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "نائب رئيس الجامعة لشئون التعليم والطلاب — أشرف موسى.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q04",
+    "request": {
+      "question": "من يتولى نيابة رئاسة الجامعة للدراسات العليا والبحوث؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "نائب رئيس الجامعة لشئون الدراسات العليا والبحوث — محمد وائل عبد العظيم.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q05",
+    "request": {
+      "question": "من هو نائب رئيس الجامعة لخدمة المجتمع وتنمية البيئة؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "نائب رئيس الجامعة لشئون خدمة المجتمع وتنمية البيئة — محمد سعيد.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-طريقين-جديدين-لتع/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q06",
+    "request": {
+      "question": "مين عميد كلية الهندسة؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "عميد كلية الهندسة — عصام عبيد.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/ندوة-توعوية-بهندسة-قنا-تناقش-مكافحة-ال/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q07",
+    "request": {
+      "question": "مين العميد؟",
+      "domain": "gov_admin",
+      "faculty": "كلية الهندسة"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "عميد كلية الهندسة — عصام عبيد.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/ندوة-توعوية-بهندسة-قنا-تناقش-مكافحة-ال/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q08",
+    "request": {
+      "question": "من هو وكيل الكلية لشؤون التعليم والطلاب؟",
+      "domain": "gov_admin",
+      "faculty": "كلية التربية النوعية"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "وكيل كلية التربية النوعية لشئون التعليم والطلاب — أحمد حلمي.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يشهد-إبداعات-طلاب-الترب/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q09",
+    "request": {
+      "question": "مين وكيل التربية النوعية لشؤون الطلاب؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "وكيل كلية التربية النوعية لشئون التعليم والطلاب — أحمد حلمي.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يشهد-إبداعات-طلاب-الترب/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q10",
+    "request": {
+      "question": "من عميد كلية التربية النوعية؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "عميد كلية التربية النوعية — عمرو عبد القادر.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/كلية-التربية-النوعية-بجامعة-قنا-تنظم-ن/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q11",
+    "request": {
+      "question": "ما اسم أمين كلية الآثار؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "أمين كلية الآثار — طارق السيد.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/arch/تكريم-الأستاذ-الدكتور-عميد-الكلية-وال/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q12",
+    "request": {
+      "question": "مين عميد كلية الآثار في قنا؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "عميد كلية الآثار — وائل بكري رشيدي.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-المؤتمر-الطلابي-ا/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q13",
+    "request": {
+      "question": "من يتولى وكالة الكلية لشؤون التعليم والطلاب؟",
+      "domain": "gov_admin",
+      "faculty": "كلية الآثار"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "وكيل كلية الآثار لشئون التعليم والطلاب — عصام حشمت محمد.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يفتتح-المؤتمر-الطلابي-ا/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q14",
+    "request": {
+      "question": "من يرأس قسم الهندسة الميكانيكية بكلية الهندسة؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "رئيس قسم الهندسة الميكانيكية — أحمد عبدالهادي عبدالسميع؛ كلية الهندسة.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/eng/departments/قسم-الهندسة-الميكانيكية/رئيس-قسم-الكيمياء/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q15",
+    "request": {
+      "question": "مين رئيس قسم اللغة العربية؟",
+      "domain": "gov_admin",
+      "faculty": "كلية الآداب"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "رئيس قسم اللغة العربية — حمدالله عبدالحكيم محمد حمدالله؛ كلية الآداب.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/art/departments/قسم-اللغة-العربية-وآدابها/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q16",
+    "request": {
+      "question": "من يرأس قسم الجيولوجيا بكلية العلوم؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "رئيس قسم الجيولوجيا — محمد يوسف علي؛ كلية العلوم.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/sci/wp-content/uploads/2025/10/دليل-الكلية-2025_3_.pdf#page=9",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q17",
+    "request": {
+      "question": "من المسؤول عن قسم طب الأطفال بكلية الطب؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "القائم بعمل رئيس قسم طب الأطفال — أحمد العبد أحمد سعد؛ كلية الطب.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/med/قسم-طب-الاطفال/قائم-بعمل-رئيس-قسم-طب-الأطفال/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q18",
+    "request": {
+      "question": "من المشرف العلمي على قسم جراحة التجميل بكلية الطب؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "المشرف العلمي على قسم جراحة التجميل — سامية محمد سعيد؛ كلية الطب.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/med/departments/قسم-جراحة-التجميل/المشرف-على-قسم-جراحة-التجميل/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q19",
+    "request": {
+      "question": "من المشرف الإداري على نفس القسم، قسم جراحة التجميل؟",
+      "domain": "gov_admin",
+      "faculty": "كلية الطب"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "المشرف الإداري على قسم جراحة التجميل — أحمد علي عبدالرحيم؛ كلية الطب.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/med/departments/قسم-جراحة-التجميل/المشرف-على-قسم-جراحة-التجميل/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q20",
+    "request": {
+      "question": "مين عميد كلية الحاسبات والمعلومات؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "عميد كلية الحاسبات والمعلومات — عماد علي عامر.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/ar/رئيس-جامعة-قنا-يلتقي-الطلاب-المرشحين-ل/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q21",
+    "request": {
+      "question": "ما الأقسام العلمية بكلية الهندسة؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "أقسام كلية الهندسة هي قسم الهندسة المدنية، قسم الهندسة الكهربائية، قسم الهندسة الميكانيكية، قسم الهندسة المعمارية.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/eng/wp-content/uploads/2025/02/الخطة-الاستراتيجية-لكلية-الهندسة-2022-2025.pdf#page=14",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q22",
+    "request": {
+      "question": "ما المنصبان المنشوران لعبد الباري حمدان سليمان بكلية الحقوق؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "answered",
+      "answer": "تذكر صفحة القيادات أنه يشغل منصبي عميد كلية الحقوق ووكيلها لشؤون الدراسات العليا والبحوث.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/law/الإدارة-العليا-للكلية/القيادات-العليا/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q23",
+    "request": {
+      "question": "مين وكيل كلية العلاج الطبيعي للدراسات العليا؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "not_published",
+      "answer": "اسم شاغل منصب وكيل كلية العلاج الطبيعي لشئون الدراسات العليا غير منشور في المصدر الرسمي الذي تمت مراجعته.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/pt/وكيل-الكلية-لشئون-الدراسات-العليا/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q24",
+    "request": {
+      "question": "من هو وكيل الكلية لشؤون البيئة وخدمة المجتمع؟",
+      "domain": "gov_admin",
+      "faculty": "كلية العلاج الطبيعي"
+    },
+    "expected_response": {
+      "status": "not_published",
+      "answer": "اسم شاغل منصب وكيل كلية العلاج الطبيعي لشئون البيئة وخدمة المجتمع غير منشور في المصدر الرسمي الذي تمت مراجعته.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/pt/وكيل-الكلية-لشئون-البيئة-وخدمة-المجتم/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q25",
+    "request": {
+      "question": "ما اسم المشرف على قسم طب الأسرة بكلية الطب؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "not_published",
+      "answer": "اسم شاغل منصب المشرف على قسم طب الأسرة غير منشور في المصدر الرسمي الذي تمت مراجعته.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/med/departments/المشرف-على-القسم-3/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q26",
+    "request": {
+      "question": "من يرأس قسم الرقابة الصحية على الأغذية بكلية الطب البيطري؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "not_published",
+      "answer": "اسم شاغل منصب رئيس قسم الرقابة الصحية على الأغذية غير منشور في المصدر الرسمي الذي تمت مراجعته.",
+      "sources": [
+        {
+          "url": "https://www.svu.edu.eg/faculties/vet/مجلس-الكلية/اعضاء-مجلس-الكلية/",
+          "retrieved_at": "2026-12-04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q27",
+    "request": {
+      "question": "مين عميد الكلية؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "needs_clarification",
+      "answer": "ما اسم الكلية التي تقصدها؟",
+      "sources": []
+    }
+  },
+  {
+    "id": "Q28",
+    "request": {
+      "question": "مين وكيل الكلية لشؤون الطلاب؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "needs_clarification",
+      "answer": "ما اسم الكلية التي تقصدها؟",
+      "sources": []
+    }
+  },
+  {
+    "id": "Q29",
+    "request": {
+      "question": "مين عميد كلية الصيدلة الحالي؟",
+      "domain": "gov_admin"
+    },
+    "expected_response": {
+      "status": "not_found",
+      "answer": "لم نجد في البيانات المجمعة اسمًا موثقًا لعميد كلية الصيدلة الحالي.",
+      "sources": []
+    }
+  },
+  {
+    "id": "Q30",
+    "request": {
+      "question": "من يرأس قسم الهندسة المعمارية؟",
+      "domain": "gov_admin",
+      "faculty": "كلية الهندسة"
+    },
+    "expected_response": {
+      "status": "not_found",
+      "answer": "لم نجد في البيانات المجمعة اسمًا موثقًا لرئيس قسم الهندسة المعمارية بكلية الهندسة.",
+      "sources": []
+    }
+  }
+]

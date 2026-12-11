@@ -1,0 +1,4 @@
+# OPTIONAL: neural embeddings (intfloat/multilingual-e5-small). Pulls in PyTorch (~2 GB) and downloads the model on
+# first start. The default TF-IDF backend needs none of this. Enable with:  EMBED_BACKEND=e5
+-r requirements.txt
+sentence-transformers
