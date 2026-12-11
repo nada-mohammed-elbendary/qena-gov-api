@@ -288,6 +288,15 @@ def _parse_scope(nq: str, toks: list[str], ctx: dict):
             dept_colleges = ctx["depts"][dept_key]["colleges"]
     if not college:
         college, _ = _resolve_college(masked, ctx)
+    if not college and not dept_key and set(_detect_roles(toks)) & {"dean", "vice_dean", "college_secretary"}:
+        # "مين عميد طب" - a faculty role without the word "كلية": accept the short alias on its own
+        # (only here, so a short word like "علوم" is never read as a faculty in other kinds of questions)
+        bare = dict(ctx["explicit"])
+        for key, official in ctx["colleges"].items():          # "حقوق" for "الحقوق" (any length)
+            bare.setdefault(re.sub(r"^ال(?=\S{2})", "", key), official)
+        k, _ = _find_longest(masked, bare.keys(), r"\S{0,2}{k}")
+        if k:
+            college = bare[k]
     return college, masked, dept_key, dept_colleges, dept_name
 
 
